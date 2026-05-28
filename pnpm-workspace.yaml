@@ -1,0 +1,3 @@
+packages:
+  - 'beacon-plugin/packages/*'
+  - 'beacon-plugin'

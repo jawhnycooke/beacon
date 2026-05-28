@@ -1,0 +1,17 @@
+# Pre-commit hooks. Install with: pip install pre-commit && pre-commit install
+# Lints/formats the repo's Python pipeline scripts and runs the Skylos quality gate.
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.9.1
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: local
+    hooks:
+      - id: skylos-gate
+        name: skylos quality gate
+        entry: skylos --gate .
+        language: system
+        pass_filenames: false

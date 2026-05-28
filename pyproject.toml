@@ -1,0 +1,39 @@
+# Python tooling configuration.
+#
+# This is primarily a TypeScript/pnpm monorepo, but a handful of standalone
+# Python CLI scripts power the plugin's analysis pipeline (under
+# beacon-plugin/skills/**). The config below applies to those.
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+exclude = ['(^|/)(node_modules|dist|build|\.beacon)/']
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["node_modules", "dist", "build", ".beacon"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.skylos]
+# Lockfiles store dependency integrity hashes (sha512-...) that the generic
+# high-entropy detector (SKY-S101) reports as "secrets". They are not secrets,
+# and dependency CVE scanning (SCA) reads package.json — not the lockfile — so
+# excluding lockfiles from analysis is safe and removes the false positives.
+exclude = ["pnpm-lock.yaml"]
+
+# Only confirmed false positives are disabled here — every hit of SKY-D260 is
+# intentional multilingual content (translated READMEs/*, the README language
+# nav, locale files under skills/beacon/locales/*, CJK/Cyrillic text). The
+# mixed-script/homoglyph rule targets disguised *source code*, not translated
+# docs, so it produces 100% false positives on this repository. All other
+# findings are fixed in code rather than ignored.
+ignore = ["SKY-D260"]
+
+[tool.skylos.gate]
+fail_on_critical = true
+max_critical = 0
+max_high = 0
+min_score = 90

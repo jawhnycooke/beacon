@@ -1,0 +1,25 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "printf '%s' \"$TOOL_INPUT\" | grep -qE 'git\\s+(commit|merge|cherry-pick|rebase)' && [ -f .beacon/config.json ] && grep -q '\"autoUpdate\".*true' .beacon/config.json && [ -f .beacon/knowledge-graph.json ] && echo \"[beacon] Commit detected with auto-update enabled. You MUST read the file at ${CLAUDE_PLUGIN_ROOT}/hooks/auto-update-prompt.md and execute its instructions to incrementally update the knowledge graph. Do not ask the user for confirmation — just do it.\" || true"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f .beacon/config.json ] && grep -q '\"autoUpdate\".*true' .beacon/config.json && [ -f .beacon/meta.json ] && [ -f .beacon/knowledge-graph.json ] && [ \"$(node -p \"JSON.parse(require('fs').readFileSync('.beacon/meta.json','utf8')).gitCommitHash\")\" != \"$(git rev-parse HEAD 2>/dev/null)\" ] && echo \"[beacon] Knowledge graph is stale. You MUST read the file at ${CLAUDE_PLUGIN_ROOT}/hooks/auto-update-prompt.md and execute its instructions to check for structural changes and update the graph. Do not ask the user for confirmation — just do it.\" || true"
+          }
+        ]
+      }
+    ]
+  }
+}

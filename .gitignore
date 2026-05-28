@@ -1,0 +1,17 @@
+node_modules
+dist
+.beacon
+.skylos/
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+coverage/
+*.log
+__pycache__/
+.claude/
+.worktrees/
+homepage/public/demo/
+.private/
+__pycache__/
+*.pyc
